@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOBAL SUCCESS 6- NHT SCHOOL-DEC 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 45%, #ecfdf5 100%);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .glass-header {
+      background: linear-gradient(135deg, #312e81 0%, #0f766e 58%, #047857 100%);
+    }
+    .sticky-hud {
+      backdrop-filter: blur(12px);
+      background-color: rgba(255, 255, 255, 0.92);
+    }
+    .option-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -4px rgba(15, 118, 110, 0.22);
+    }
+    .explanation-drawer {
+      border-left: 4px solid #0f766e;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="glass-header text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-2">
+          <span>Trường THCS Nguyễn Hữu Thọ • Unit 6: Future Careers</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          GLOBAL SUCCESS 6- NHT SCHOOL-DEC 2026
+        </h1>
+        <p class="text-teal-100 text-sm mt-1">
+          Fluency Plus 6 – Unit 6: Future Careers – Lesson 7: International Exam (KET • TOEFL Junior • PTE General)
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          id="soundToggleBtn"
+          type="button"
+          onclick="toggleSound()"
+          class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-semibold border border-white/25 transition flex items-center gap-2"
+          aria-pressed="true"
+        >
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Âm thanh: Bật</span>
+        </button>
+        <button
+          type="button"
+          onclick="resetAll()"
+          class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold shadow transition"
+        >
+          ↺ Đặt lại
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky HUD & Tabs -->
+  <section class="sticky-hud sticky top-0 z-30 border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-3">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 items-center">
+        <div class="bg-indigo-50 border border-indigo-100 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-semibold uppercase text-indigo-600">Score</div>
+          <div id="hudScore" class="text-lg font-extrabold text-indigo-950">0</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-100 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-semibold uppercase text-amber-700">Streak</div>
+          <div id="hudStreak" class="text-lg font-extrabold text-amber-900">0 🔥</div>
+        </div>
+        <div class="bg-teal-50 border border-teal-100 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-semibold uppercase text-teal-700">Answered</div>
+          <div id="hudAnswered" class="text-lg font-extrabold text-teal-900">0 / 21</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-semibold uppercase text-emerald-700">Accuracy</div>
+          <div id="hudAccuracy" class="text-lg font-extrabold text-emerald-900">0%</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-white border border-slate-200 rounded-xl px-3 py-2">
+          <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+            <span>Progress</span>
+            <span id="hudProgressPct">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="hudProgressBar" class="h-full bg-gradient-to-r from-indigo-600 via-teal-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Filter Tabs -->
+      <div id="sectionTabs" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1"></div>
+    </div>
+  </section>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl shadow-xl border text-sm font-semibold"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+    <!-- PART I: KET Speaking -->
+    <section id="sec-speaking" class="section-block space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-xl font-extrabold text-indigo-900">Part I: KET Speaking – Future Careers</h2>
+          <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">Work in pairs &amp; discuss</span>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">Here are some pictures that show different jobs. Work in pairs and discuss the following questions.</p>
+
+        <!-- 5 Job Cards with Inline SVGs -->
+        <div id="jobCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6"></div>
+
+        <!-- 5 Discussion Questions -->
+        <div id="speakingQuestionsList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- PART II: KET Reading -->
+    <section id="sec-ket-reading" class="section-block space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-xl font-extrabold text-teal-900">Part II: KET Reading – Choosing career paths</h2>
+          <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold border border-teal-200">6 MCQ Questions</span>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 text-slate-800 leading-relaxed text-sm sm:text-base mb-5">
+          In the <strong class="text-indigo-700">(1) ______</strong>, most students tried to enter university when they finished school.
+          This was because they didn’t have to <strong class="text-indigo-700">(2) ______</strong> much money for studies at university.
+          Going to university was also <strong class="text-indigo-700">(3) ______</strong> if they wanted to get a good job.
+          Nowadays, many students <strong class="text-indigo-700">(4) ______</strong> to work after they leave school.
+          There are two main reasons for this. First, the tuition for university courses is quite <strong class="text-indigo-700">(5) ______</strong> these days.
+          Second, some companies consider that <strong class="text-indigo-700">(6) ______</strong> experience is more important than a university degree.
+          Choosing a career path is important to everybody, so we should think carefully before making decisions.
+        </div>
+        <div id="ketQuestionsList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- PART III: TOEFL Junior Listening -->
+    <section id="sec-toefl-listening" class="section-block space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-extrabold text-emerald-900">Part III: TOEFL Junior Listening</h2>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">Track 28 &amp; Track 29 • 9 MCQ Questions</span>
+        </div>
+
+        <!-- Track 28 Player -->
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-extrabold text-indigo-950">🎧 Track 28 — Questions 1–5 (Two students at school)</div>
+              <div class="text-xs text-indigo-700">Sử dụng giọng đọc Web Speech API tích hợp sẵn trên trình duyệt.</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="playTrack(28)" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">▶ Play</button>
+              <button type="button" onclick="pauseTrack()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition">⏸ Pause/Resume</button>
+              <button type="button" onclick="stopTrack()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold transition">⏹ Stop</button>
+              <button type="button" onclick="toggleScript(28)" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">📄 Xem Script</button>
+            </div>
+          </div>
+          <div id="script-28" class="hidden bg-white rounded-xl border border-indigo-100 p-3.5 text-sm text-slate-800 space-y-1.5 leading-relaxed"></div>
+        </div>
+        <div id="toeflTrack28List" class="space-y-4"></div>
+
+        <!-- Track 29 Player -->
+        <div class="rounded-2xl border border-teal-200 bg-teal-50/60 p-4 space-y-3 mt-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-extrabold text-teal-950">🎧 Track 29 — Questions 6–9 (Teacher &amp; student)</div>
+              <div class="text-xs text-teal-700">Sử dụng giọng đọc Web Speech API tích hợp sẵn trên trình duyệt.</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="playTrack(29)" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">▶ Play</button>
+              <button type="button" onclick="pauseTrack()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition">⏸ Pause/Resume</button>
+              <button type="button" onclick="stopTrack()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold transition">⏹ Stop</button>
+              <button type="button" onclick="toggleScript(29)" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">📄 Xem Script</button>
+            </div>
+          </div>
+          <div id="script-29" class="hidden bg-white rounded-xl border border-teal-100 p-3.5 text-sm text-slate-800 space-y-1.5 leading-relaxed"></div>
+        </div>
+        <div id="toeflTrack29List" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- PART IV: PTE General Reading -->
+    <section id="sec-pte-reading" class="section-block space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-xl font-extrabold text-indigo-900">Part IV: PTE General Reading – Job Opening</h2>
+          <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">No more than 3 words per gap</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Job Ad Card -->
+          <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/40 p-5 space-y-3">
+            <div class="text-center">
+              <div class="text-xs font-bold uppercase tracking-widest text-teal-700">Advertisement</div>
+              <h3 class="text-2xl font-extrabold text-teal-800">JOB OPENING!</h3>
+            </div>
+            <p class="text-sm text-slate-800"><strong>Star Restaurant</strong> in <strong>District 1</strong> is looking for <strong>waiters/waitresses</strong>.</p>
+            <div class="text-sm text-slate-800 space-y-1">
+              <p><strong>Report to:</strong> Restaurant Manager</p>
+              <p><strong>Position type:</strong> full-time &amp; part-time positions available</p>
+            </div>
+            <div class="text-sm text-slate-800">
+              <p class="font-bold mb-1">Job description:</p>
+              <ul class="list-disc list-inside space-y-1 text-slate-700">
+                <li>Serving foods and drinks efficiently</li>
+                <li>Cleaning and moving dishes from the table</li>
+                <li>Performing other duties assigned by your supervisor</li>
+              </ul>
+            </div>
+            <p class="text-sm text-slate-800"><strong>Requirements:</strong> Can speak English, be patient and careful</p>
+            <div class="pt-2 border-t border-amber-200 text-sm">
+              <p class="italic font-bold text-indigo-800">APPLY NOW!</p>
+              <p>Send your CV to <span class="text-teal-700 font-semibold underline">jobs@starrestaurant.com</span>.</p>
+            </div>
+          </div>
+
+          <!-- Fill in the blanks -->
+          <div class="rounded-2xl border-2 border-teal-200 bg-white p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-extrabold text-slate-900">Complete the notes</h3>
+              <button type="button" onclick="checkPTEReading()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow transition">
+                ✓ Kiểm tra đáp án
+              </button>
+            </div>
+            <div class="text-sm bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+              <strong class="text-rose-600">Example.</strong> Name of restaurant: <span class="font-bold text-indigo-700 underline">Star</span>
+            </div>
+            <div id="pteBlanksList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART V: PTE General Writing -->
+    <section id="sec-pte-writing" class="section-block space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-extrabold text-indigo-900">Part V: PTE General Writing – Email (50–70 words)</h2>
+          <span id="wordCountBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-300">
+            0 words (Mục tiêu: 50–70 từ)
+          </span>
+        </div>
+
+        <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-sm text-slate-800 space-y-2">
+          <p class="font-semibold">You have read the job advertisement from Star Restaurant. Write an email (about 50–70 words) to a friend including the following information:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-indigo-100 text-xs font-medium cursor-pointer">
+              <input type="checkbox" class="accent-emerald-600 w-4 h-4" />
+              <span>Tell him / her about the position</span>
+            </label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-indigo-100 text-xs font-medium cursor-pointer">
+              <input type="checkbox" class="accent-emerald-600 w-4 h-4" />
+              <span>Say what you are going to do</span>
+            </label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-indigo-100 text-xs font-medium cursor-pointer">
+              <input type="checkbox" class="accent-emerald-600 w-4 h-4" />
+              <span>Ask if he / she wants to apply</span>
+            </label>
+          </div>
+        </div>
+
+        <textarea
+          id="emailTextarea"
+          rows="7"
+          oninput="updateWordCount(this.value)"
+          placeholder="Hi ...,&#10;I saw a job advertisement..."
+          class="w-full p-4 rounded-xl border border-slate-300 bg-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-teal-500 leading-relaxed"
+        ></textarea>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="toggleSampleEmail()"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition"
+          >
+            📖 Xem bài mẫu
+          </button>
+          <span class="text-xs text-slate-500">Khung màu xanh lá khi đạt 50–70 từ.</span>
+        </div>
+
+        <div id="sampleEmailBox" class="hidden explanation-drawer bg-teal-50/70 border border-teal-200 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-extrabold uppercase text-teal-900">Bài mẫu tham khảo (Sample Email)</div>
+          <div class="bg-white rounded-lg border border-teal-100 p-4 text-sm text-slate-900 whitespace-pre-line leading-relaxed">Hi Billy,
+I saw a job advertisement on Jobsite.com yesterday. Star Restaurant is looking for full-time and part-time waiters. I am going to apply for the part-time position to earn some money. I can also practice my English. I know that you are also looking for a part-time job. Would you like to send your CV to jobs@starrestaurant.com? It would be great if we could work together.
+Love,</div>
+          <div class="bg-white rounded-lg border border-indigo-100 p-3.5 text-sm text-slate-800 space-y-1">
+            <div class="text-xs font-bold uppercase text-indigo-700">Dịch nghĩa:</div>
+            <p>Chào Billy, hôm qua mình thấy một tin tuyển dụng trên Jobsite.com. Nhà hàng Star đang tìm nhân viên phục vụ toàn thời gian và bán thời gian. Mình định ứng tuyển vị trí bán thời gian để kiếm thêm tiền và luyện tiếng Anh. Mình biết bạn cũng đang tìm việc làm thêm. Bạn có muốn gửi CV tới jobs@starrestaurant.com không? Sẽ tuyệt lắm nếu chúng ta có thể làm việc cùng nhau. Thân mến,</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200"><strong>advertisement</strong> /ədˈvɜːtɪsmənt/ — quảng cáo, tin tuyển dụng</div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200"><strong>apply for</strong> /əˈplaɪ fɔː/ — ứng tuyển vào</div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200"><strong>part-time position</strong> /ˌpɑːtˈtaɪm pəˈzɪʃn/ — vị trí bán thời gian</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
+      <strong class="text-white">GLOBAL SUCCESS 6- NHT SCHOOL-DEC 2026</strong>
+      <span class="text-slate-400">Fluency Plus 6 – Unit 6: Future Careers – Lesson 7: International Exam</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API SOUND EFFECTS
+    // =========================================================================
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+      function ensureCtx() {
+        if (!enabled) return null;
+        try {
+          if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+          if (ctx.state === 'suspended') ctx.resume();
+          return ctx;
+        } catch (e) { return null; }
+      }
+      function playTone(freq, dur, type = 'sine', delay = 0, vol = 0.1) {
+        const c = ensureCtx();
+        if (!c) return;
+        try {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, c.currentTime + delay);
+          gain.gain.setValueAtTime(0.0001, c.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(vol, c.currentTime + delay + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(c.currentTime + delay);
+          osc.stop(c.currentTime + delay + dur + 0.03);
+        } catch (e) {}
+      }
+      return {
+        isEnabled: () => enabled,
+        setEnabled: (v) => { enabled = v; },
+        click: () => playTone(460, 0.05, 'sine', 0, 0.04),
+        correct: (streak = 1) => {
+          playTone(523.25, 0.12, 'triangle', 0, 0.12);
+          playTone(659.25, 0.14, 'triangle', 0.08, 0.12);
+          if (streak >= 3) playTone(783.99, 0.2, 'sine', 0.16, 0.13);
+        },
+        wrong: () => {
+          playTone(250, 0.16, 'sawtooth', 0, 0.08);
+          playTone(190, 0.22, 'sawtooth', 0.12, 0.08);
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. DATA (EXACT LESSON CONTENT)
+    // =========================================================================
+    const JOBS = [
+      { id: 'mechanic', label: 'Mechanic', ipa: '/məˈkænɪk/', vi: 'Thợ cơ khí', icon: '🔧', color: 'from-amber-50 to-orange-50 border-amber-200' },
+      { id: 'doctor', label: 'Doctor', ipa: '/ˈdɒktə/', vi: 'Bác sĩ', icon: '🩺', color: 'from-sky-50 to-indigo-50 border-sky-200' },
+      { id: 'astronaut', label: 'Astronaut', ipa: '/ˈæstrənɔːt/', vi: 'Phi hành gia', icon: '🧑‍🚀', color: 'from-violet-50 to-purple-50 border-violet-200' },
+      { id: 'chef', label: 'Chef', ipa: '/ʃef/', vi: 'Đầu bếp', icon: '👨‍🍳', color: 'from-emerald-50 to-teal-50 border-emerald-200' },
+      { id: 'journalist', label: 'Journalist', ipa: '/ˈdʒɜːnəlɪst/', vi: 'Nhà báo', icon: '🎤', color: 'from-rose-50 to-pink-50 border-rose-200' }
+    ];
+
+    const SPEAKING_QS = [
+      {
+        num: 1,
+        q: 'Do you like these different types of jobs? Say why or why not.',
+        vi: 'Bạn có thích những loại nghề nghiệp khác nhau này không? Hãy nói tại sao có hoặc tại sao không.',
+        vocab: 'different types of jobs /ˈdɪfrənt taɪps əv dʒɒbz/ (nhiều loại công việc khác nhau)',
+        sample: 'Yes, I like some of them. For example, I really admire doctors because they save people’s lives, and chefs because they make delicious food.'
+      },
+      {
+        num: 2,
+        q: 'Do you think... working as an astronaut is fun? / working as a chef is boring? / working as a journalist is easy? / working as a mechanic is interesting? / working as a doctor is difficult?',
+        vi: 'Bạn có nghĩ... làm phi hành gia vui không? / làm đầu bếp chán không? / làm nhà báo dễ không? / làm thợ cơ khí thú vị không? / làm bác sĩ khó không?',
+        vocab: 'interesting /ˈɪntrəstɪŋ/ (thú vị) • difficult /ˈdɪfɪkəlt/ (khó) • boring /ˈbɔːrɪŋ/ (nhàm chán)',
+        sample: 'I think working as an astronaut is fun and exciting, but working as a doctor is very difficult because you have to study hard and help sick people every day.'
+      },
+      {
+        num: 3,
+        q: 'Which one of these jobs would you like to do?',
+        vi: 'Bạn muốn làm nghề nào trong số những nghề này?',
+        vocab: 'would like to do /wʊd laɪk tuː duː/ (muốn làm)',
+        sample: 'I would like to become a journalist because I love travelling, meeting new people, and sharing useful news.'
+      },
+      {
+        num: 4,
+        q: 'Do you prefer to study at a university or go to work when you finish school? Why?',
+        vi: 'Bạn thích học đại học hay đi làm ngay sau khi học xong phổ thông? Tại sao?',
+        vocab: 'prefer to V /prɪˈfɜː/ (thích hơn) • university /ˌjuːnɪˈvɜːsəti/ (đại học)',
+        sample: 'I prefer to study at a university because I want to gain more knowledge and have better career opportunities in the future.'
+      },
+      {
+        num: 5,
+        q: 'Is there a job that you wouldn’t like to do? Why?',
+        vi: 'Có nghề nào mà bạn không muốn làm không? Tại sao?',
+        vocab: 'wouldn’t like to do /ˈwʊdnt laɪk/ (không muốn làm)',
+        sample: 'I wouldn’t like to be a mechanic because I am not good at fixing machines and I don’t want to get my hands dirty all the time.'
+      }
+    ];
+
+    const TRACK_SCRIPTS = {
+      28: [
+        ['Narrator', 'Listen to a conversation between two students at school.'],
+        ['Boy', 'Hi Karen. Are you going to the cafeteria?'],
+        ['Girl', 'No, I\'m on my way to the library. I want to read some books on the solar system. But now I\'m looking for my room key. I have just lost it.'],
+        ['Boy', 'Um, I\'d like to help you, but I have an appointment with my math teacher to talk about my homework, and I don\'t want to keep him waiting.'],
+        ['Girl', 'That\'s OK. It must be here somewhere in the grass... Oh, here it is. I\'m so lucky. By the way, do you want to learn in a group with me and Jenny after school tomorrow? We are going to review science and physics.'],
+        ['Boy', 'That sounds interesting! I\'d like to join you.'],
+        ['Girl', 'Let\'s meet at 3:30 pm after history class.'],
+        ['Boy', 'All right. I\'ll see you then.']
+      ],
+      29: [
+        ['Narrator', 'Listen to a conversation between a teacher and a student.'],
+        ['Teacher', 'Good morning, Tony. How are you?'],
+        ['Boy', 'Good morning, Ms. Brown. I\'m good. How about you?'],
+        ['Teacher', 'I\'m great. Let\'s take a seat. I want to talk about your future career.'],
+        ['Boy', 'I feel excited. I think your advice will be really useful.'],
+        ['Teacher', 'OK. The career path is important to everybody and if you want to get a good start, you should spend time considering what you would like to do.'],
+        ['Boy', 'Yes, I understand. I love studying math and science. What major should I choose?'],
+        ['Teacher', 'There is a variety of choices. I see you are fond of doing experiments. Your math and science grades are good too. So, I suggest that you enter the University of Science and become a scientist.'],
+        ['Boy', 'That sounds like a good idea. Thank you for your advice.']
+      ]
+    };
+
+    const MCQ_ITEMS = [
+      // PART II: KET Reading (6)
+      {
+        id: 'ket-1', group: 'ket', num: 1, prompt: 'In the (1) ______, most students tried to enter university when they finished school.',
+        viPrompt: 'Trong (1) ______, hầu hết học sinh cố gắng vào đại học khi học xong phổ thông.',
+        options: [
+          { key: 'A', text: 'history', ipa: '/ˈhɪstri/', vi: 'lịch sử' },
+          { key: 'B', text: 'time', ipa: '/taɪm/', vi: 'thời gian' },
+          { key: 'C', text: 'past', ipa: '/pɑːst/', vi: 'quá khứ' }
+        ],
+        answer: 'C',
+        whyChosen: 'Cụm từ cố định "in the past" mang nghĩa "trong quá khứ, trước đây".',
+        whyNot: { A: 'Không dùng cụm "in the history" khi không có danh từ/mệnh đề đi kèm.', B: '"in the time" không đúng nghĩa chỉ thời kỳ trước đây.' }
+      },
+      {
+        id: 'ket-2', group: 'ket', num: 2, prompt: 'This was because they didn’t have to (2) ______ much money for studies at university.',
+        viPrompt: 'Điều này là vì họ không phải (2) ______ nhiều tiền cho việc học đại học.',
+        options: [
+          { key: 'A', text: 'spend', ipa: '/spend/', vi: 'chi tiêu, bỏ ra' },
+          { key: 'B', text: 'earn', ipa: '/ɜːn/', vi: 'kiếm (tiền)' },
+          { key: 'C', text: 'lend', ipa: '/lend/', vi: 'cho vay/mượn' }
+        ],
+        answer: 'A',
+        whyChosen: 'Cấu trúc "spend money for/on something": chi tiêu tiền cho việc gì.',
+        whyNot: { B: '"earn money" là kiếm tiền, sai ngữ cảnh học phí.', C: '"lend money" là cho mượn tiền, không hợp nghĩa.' }
+      },
+      {
+        id: 'ket-3', group: 'ket', num: 3, prompt: 'Going to university was also (3) ______ if they wanted to get a good job.',
+        viPrompt: 'Học đại học cũng rất (3) ______ nếu họ muốn có một công việc tốt.',
+        options: [
+          { key: 'A', text: 'useless', ipa: '/ˈjuːsləs/', vi: 'vô ích' },
+          { key: 'B', text: 'important', ipa: '/ɪmˈpɔːtnt/', vi: 'quan trọng' },
+          { key: 'C', text: 'best', ipa: '/best/', vi: 'tốt nhất' }
+        ],
+        answer: 'B',
+        whyChosen: 'Phù hợp ngữ cảnh ("muốn có việc tốt") và không có mạo từ "the" trước tính từ.',
+        whyNot: { A: '"useless" (vô ích) trái nghĩa với ngữ cảnh.', C: 'So sánh nhất "best" cần có "the" đứng trước.' }
+      },
+      {
+        id: 'ket-4', group: 'ket', num: 4, prompt: 'Nowadays, many students (4) ______ to work after they leave school.',
+        viPrompt: 'Ngày nay, nhiều học sinh (4) ______ đi làm sau khi ra trường.',
+        options: [
+          { key: 'A', text: 'enjoy', ipa: '/ɪnˈdʒɔɪ/', vi: 'thích (cộng V-ing)' },
+          { key: 'B', text: 'prefer', ipa: '/prɪˈfɜː/', vi: 'thích hơn (cộng to V)' },
+          { key: 'C', text: 'refuse', ipa: '/rɪˈfjuːz/', vi: 'từ chối' }
+        ],
+        answer: 'B',
+        whyChosen: 'Cấu trúc "prefer to V" (thích làm gì hơn) đi với "to work".',
+        whyNot: { A: '"enjoy" bắt buộc cộng V-ing, không đi với "to work".', C: '"refuse" (từ chối) sai nghĩa với phần giải thích hai lý do bên dưới.' }
+      },
+      {
+        id: 'ket-5', group: 'ket', num: 5, prompt: 'First, the tuition for university courses is quite (5) ______ these days.',
+        viPrompt: 'Thứ nhất, học phí các khóa đại học ngày nay khá (5) ______.',
+        options: [
+          { key: 'A', text: 'high', ipa: '/haɪ/', vi: 'cao' },
+          { key: 'B', text: 'cheap', ipa: '/tʃiːp/', vi: 'rẻ' },
+          { key: 'C', text: 'low', ipa: '/ləʊ/', vi: 'thấp' }
+        ],
+        answer: 'A',
+        whyChosen: 'Học phí cao ("tuition is quite high") là lý do khiến học sinh chọn đi làm thay vì học đại học.',
+        whyNot: { B: '"cheap" không dùng cho từ tuition và trái nghĩa.', C: '"low" (thấp) mâu thuẫn với lý do ngại học đại học.' }
+      },
+      {
+        id: 'ket-6', group: 'ket', num: 6, prompt: 'Second, some companies consider that (6) ______ experience is more important than a university degree.',
+        viPrompt: 'Thứ hai, một số công ty cho rằng kinh nghiệm (6) ______ quan trọng hơn bằng đại học.',
+        options: [
+          { key: 'A', text: 'study', ipa: '/ˈstʌdi/', vi: 'học tập' },
+          { key: 'B', text: 'user', ipa: '/ˈjuːzə/', vi: 'người dùng' },
+          { key: 'C', text: 'work', ipa: '/wɜːk/', vi: 'làm việc' }
+        ],
+        answer: 'C',
+        whyChosen: 'Cụm từ cố định (collocation): "work experience" (kinh nghiệm làm việc).',
+        whyNot: { A: '"study experience" không phải cụm từ chuẩn trong tuyển dụng.', B: '"user experience" nghĩa là trải nghiệm người dùng (UI/UX), không phù hợp.' }
+      },
+
+      // PART III: TOEFL Junior Listening - Track 28 (Q1-Q5)
+      {
+        id: 'toefl-1', group: 't28', num: 1, prompt: 'Where is the conversation probably taking place?',
+        viPrompt: 'Cuộc hội thoại có thể đang diễn ra ở đâu?',
+        options: [
+          { key: 'A', text: 'At a coffee shop', ipa: '/æt ə ˈkɒfi ʃɒp/', vi: 'Ở quán cà phê' },
+          { key: 'B', text: 'At the schoolyard', ipa: '/æt ðə ˈskuːljɑːd/', vi: 'Ở sân trường' },
+          { key: 'C', text: 'Inside the classroom', ipa: '/ˌɪnˈsaɪd ðə ˈklɑːsrʊm/', vi: 'Bên trong lớp học' },
+          { key: 'D', text: 'At the library', ipa: '/æt ðə ˈlaɪbrəri/', vi: 'Ở thư viện' }
+        ],
+        answer: 'B',
+        whyChosen: 'Bạn nữ nói "somewhere in the grass" và đang trên đường đến thư viện → ở sân trường.',
+        whyNot: { A: 'Không nhắc đến quán cà phê.', C: 'Ở trong lớp không có bãi cỏ.', D: 'Cô ấy nói "on my way to the library" (chưa tới thư viện).' }
+      },
+      {
+        id: 'toefl-2', group: 't28', num: 2, prompt: 'What did the girl lose?',
+        viPrompt: 'Bạn nữ đã làm mất thứ gì?',
+        options: [
+          { key: 'A', text: 'A ring', ipa: '/ə rɪŋ/', vi: 'Một chiếc nhẫn' },
+          { key: 'B', text: 'A watch', ipa: '/ə wɒtʃ/', vi: 'Một chiếc đồng hồ' },
+          { key: 'C', text: 'A science book', ipa: '/ə ˈsaɪəns bʊk/', vi: 'Một cuốn sách khoa học' },
+          { key: 'D', text: 'A key', ipa: '/ə kiː/', vi: 'Một chiếc chìa khóa' }
+        ],
+        answer: 'D',
+        whyChosen: 'Cô ấy nói rõ: "I’m looking for my room key. I have just lost it."',
+        whyNot: { A: 'Không nhắc đến nhẫn.', B: 'Không nhắc đến đồng hồ.', C: 'Cô ấy định đọc sách ở thư viện chứ không làm mất.' }
+      },
+      {
+        id: 'toefl-3', group: 't28', num: 3, prompt: 'What is the boy going to do?',
+        viPrompt: 'Bạn nam sắp đi làm gì?',
+        options: [
+          { key: 'A', text: 'Do his math homework', ipa: '/duː hɪz mæθ ˈhəʊmwɜːk/', vi: 'Làm bài tập toán' },
+          { key: 'B', text: 'Go to the library', ipa: '/ɡəʊ tuː ðə ˈlaɪbrəri/', vi: 'Đi thư viện' },
+          { key: 'C', text: 'Meet his math teacher', ipa: '/miːt hɪz mæθ ˈtiːtʃə/', vi: 'Gặp thầy giáo toán' },
+          { key: 'D', text: 'Join a team', ipa: '/dʒɔɪn ə tiːm/', vi: 'Tham gia một đội' }
+        ],
+        answer: 'C',
+        whyChosen: 'Bạn nam nói: "I have an appointment with my math teacher to talk about my homework."',
+        whyNot: { A: 'Cậu ấy đi gặp thầy để nói về bài tập, không phải ngồi làm bài ngay.', B: 'Bạn nữ mới đi thư viện.', D: 'Không nhắc đến đội nào.' }
+      },
+      {
+        id: 'toefl-4', group: 't28', num: 4, prompt: 'What does the boy think of learning in a group?',
+        viPrompt: 'Bạn nam nghĩ gì về việc học nhóm?',
+        options: [
+          { key: 'A', text: 'Boring', ipa: '/ˈbɔːrɪŋ/', vi: 'Nhàm chán' },
+          { key: 'B', text: 'Amusing', ipa: '/əˈmjuːzɪŋ/', vi: 'Hài hước, buồn cười' },
+          { key: 'C', text: 'Exciting', ipa: '/ɪkˈsaɪtɪŋ/', vi: 'Thú vị, hào hứng' },
+          { key: 'D', text: 'Useful', ipa: '/ˈjuːsfl/', vi: 'Hữu ích' }
+        ],
+        answer: 'C',
+        whyChosen: 'Cậu ấy đáp: "That sounds interesting! I’d like to join you." → đồng nghĩa gần nhất là Exciting.',
+        whyNot: { A: 'Trái nghĩa.', B: 'Không mang nghĩa hài hước.', D: 'Trong bài không dùng từ useful cho việc học nhóm.' }
+      },
+      {
+        id: 'toefl-5', group: 't28', num: 5, prompt: 'According to the conversation, what has not been mentioned yet?',
+        viPrompt: 'Theo đoạn hội thoại, điều gì chưa được nhắc đến?',
+        options: [
+          { key: 'A', text: 'Where the group is going to meet', ipa: '/weə ðə ɡruːp ɪz ˈɡəʊɪŋ tuː miːt/', vi: 'Địa điểm nhóm sẽ gặp nhau' },
+          { key: 'B', text: 'Who is going to study in the group', ipa: '/huː ɪz ˈɡəʊɪŋ tuː ˈstʌdi/', vi: 'Ai sẽ học trong nhóm' },
+          { key: 'C', text: 'What subject the group is going to review', ipa: '/wɒt ˈsʌbdʒɪkt .../', vi: 'Môn học nhóm sẽ ôn tập' },
+          { key: 'D', text: 'What time the group will meet', ipa: '/wɒt taɪm .../', vi: 'Thời gian nhóm sẽ gặp' }
+        ],
+        answer: 'A',
+        whyChosen: 'Hội thoại chưa nêu địa điểm gặp mặt cụ thể (chỉ nêu người: Karen, Jenny, bạn nam; môn: science & physics; giờ: 3:30 pm).',
+        whyNot: { B: 'Đã nhắc: Karen, Jenny và bạn nam.', C: 'Đã nhắc: science and physics.', D: 'Đã nhắc: 3:30 pm after history class.' }
+      },
+
+      // PART III: TOEFL Junior Listening - Track 29 (Q6-Q9)
+      {
+        id: 'toefl-6', group: 't29', num: 6, prompt: 'What is the main topic of the conversation?',
+        viPrompt: 'Chủ đề chính của cuộc hội thoại là gì?',
+        options: [
+          { key: 'A', text: 'The student\'s plans for next summer', ipa: '/... nekst ˈsʌmə/', vi: 'Kế hoạch hè tới của học sinh' },
+          { key: 'B', text: 'The student\'s future job', ipa: '/... ˈfjuːtʃə dʒɒb/', vi: 'Nghề nghiệp tương lai của học sinh' },
+          { key: 'C', text: 'The student\'s favorite subjects', ipa: '/... ˈfeɪvərɪt ˈsʌbdʒɪkts/', vi: 'Môn học yêu thích' },
+          { key: 'D', text: 'The student\'s math grades', ipa: '/... mæθ ɡreɪdz/', vi: 'Điểm toán của học sinh' }
+        ],
+        answer: 'B',
+        whyChosen: 'Cô giáo mở đầu: "I want to talk about your future career." (nghề nghiệp tương lai).',
+        whyNot: { A: 'Không nhắc kế hoạch mùa hè.', C: 'Chỉ là chi tiết phụ.', D: 'Chỉ là chi tiết phụ.' }
+      },
+      {
+        id: 'toefl-7', group: 't29', num: 7, prompt: 'What does the teacher want the student to do?',
+        viPrompt: 'Cô giáo muốn học sinh làm gì?',
+        options: [
+          { key: 'A', text: 'Think about what job he wants to do', ipa: '/θɪŋk əˈbaʊt wɒt dʒɒb .../', vi: 'Nghĩ về công việc cậu ấy muốn làm' },
+          { key: 'B', text: 'Improve his math and science grades', ipa: '/ɪmˈpruːv .../', vi: 'Cải thiện điểm toán và khoa học' },
+          { key: 'C', text: 'Help other classmates in learning math', ipa: '/help ˈʌðə ˈklɑːsmeɪts .../', vi: 'Giúp bạn học toán' },
+          { key: 'D', text: 'Become a math teacher or a scientist', ipa: '/bɪˈkʌm ə mæθ ˈtiːtʃə .../', vi: 'Trở thành giáo viên toán hoặc nhà khoa học' }
+        ],
+        answer: 'A',
+        whyChosen: 'Cô giáo khuyên: "you should spend time considering what you would like to do."',
+        whyNot: { B: 'Điểm của Tony vốn đã tốt ("good too").', C: 'Không nhắc đến.', D: 'Cô không gợi ý làm giáo viên toán.' }
+      },
+      {
+        id: 'toefl-8', group: 't29', num: 8, prompt: 'Why is the student excited?',
+        viPrompt: 'Tại sao học sinh lại hào hứng?',
+        options: [
+          { key: 'A', text: 'He\'s going to do some experiments.', ipa: '/... ɪkˈsperɪmənts/', vi: 'Cậu ấy sắp làm thí nghiệm.' },
+          { key: 'B', text: 'He\'s going to start a survey.', ipa: '/... ˈsɜːveɪ/', vi: 'Cậu ấy sắp làm khảo sát.' },
+          { key: 'C', text: 'He thinks the teacher\'s discussion will be not necessary.', ipa: '/... nɒt ˈnesəsəri/', vi: 'Nghĩ buổi trò chuyện không cần thiết.' },
+          { key: 'D', text: 'He thinks the teacher\'s advice will be helpful.', ipa: '/... ədˈvaɪs wɪl biː ˈhelpfl/', vi: 'Nghĩ lời khuyên của cô sẽ hữu ích.' }
+        ],
+        answer: 'D',
+        whyChosen: 'Tony nói: "I feel excited. I think your advice will be really useful." (useful = helpful).',
+        whyNot: { A: 'Không nói sẽ làm thí nghiệm ngay.', B: 'Không nhắc khảo sát.', C: 'Trái nghĩa.' }
+      },
+      {
+        id: 'toefl-9', group: 't29', num: 9, prompt: 'Why should the student choose to learn science?',
+        viPrompt: 'Tại sao học sinh nên chọn học khoa học?',
+        options: [
+          { key: 'A', text: 'Because he loves doing experiments.', ipa: '/... ˈduːɪŋ ɪkˈsperɪmənts/', vi: 'Vì cậu ấy thích làm thí nghiệm.' },
+          { key: 'B', text: 'Because his father is a scientist.', ipa: '/... ˈfɑːðə ɪz ə ˈsaɪəntɪst/', vi: 'Vì bố là nhà khoa học.' },
+          { key: 'C', text: 'Because science is easy.', ipa: '/... ˈiːzi/', vi: 'Vì khoa học dễ.' },
+          { key: 'D', text: 'Because he loves spending time studying science.', ipa: '/... ˈstʌdiɪŋ ˈsaɪəns/', vi: 'Vì thích dành thời gian học khoa học.' }
+        ],
+        answer: 'A',
+        whyChosen: 'Cô giáo nói rõ: "I see you are fond of doing experiments."',
+        whyNot: { B: 'Không nhắc đến bố.', C: 'Không nói khoa học dễ.', D: 'Đáp án sát nhất với lý do cô đưa ra là "fond of doing experiments".' }
+      }
+    ];
+
+    const PTE_BLANKS = [
+      { id: 'pte-1', num: 1, label: 'Location:', suffix: '', accepts: ['district 1'], display: 'District 1', ipa: '/ˈdɪstrɪkt wʌn/', vi: 'Quận 1', exp: 'Thông tin ngay câu đầu: "Star Restaurant in District 1".' },
+      { id: 'pte-2', num: 2, label: 'Job position:', suffix: '', accepts: ['waiters/waitresses', 'waiters / waitresses', 'waiter', 'waitress', 'waiters and waitresses', 'waiters'], display: 'waiters/waitresses', ipa: '/ˈweɪtəz / ˈweɪtrəsɪz/', vi: 'nhân viên phục vụ nam/nữ', exp: 'Dòng đầu quảng cáo: "is looking for waiters/waitresses".' },
+      { id: 'pte-3', num: 3, label: 'Supervisor:', suffix: '', accepts: ['restaurant manager'], display: 'Restaurant Manager', ipa: '/ˈrestrɒnt ˈmænɪdʒə/', vi: 'Quản lý nhà hàng', exp: 'Dòng "Report to: Restaurant Manager".' },
+      { id: 'pte-4', num: 4, label: 'Duties:', suffix: ' and performing other duties', accepts: ['serving foods, and drinks', 'serving foods and drinks', 'serving food and drinks'], display: 'serving foods, and drinks', ipa: '/ˈsɜːvɪŋ fuːdz ænd drɪŋks/', vi: 'phục vụ đồ ăn và thức uống', exp: 'Dòng đầu mục Job description: "Serving foods and drinks efficiently".' },
+      { id: 'pte-5', num: 5, label: 'Required skills:', suffix: '', accepts: ['can speak english', 'speak english'], display: 'can speak English', ipa: '/kæn spiːk ˈɪŋɡlɪʃ/', vi: 'có thể nói tiếng Anh', exp: 'Mục Requirements: "Can speak English, be patient and careful".' },
+      { id: 'pte-6', num: 6, label: 'How to apply:', suffix: '', accepts: ['email your cv', 'send your cv', 'email cv'], display: 'email your CV', ipa: '/ˈiːmeɪl jɔː ˌsiːˈviː/', vi: 'gửi CV qua email', exp: 'Cuối quảng cáo: "Send your CV to jobs@starrestaurant.com.".' }
+    ];
+
+    // =========================================================================
+    // 3. STATE & CONTROLS
+    // =========================================================================
+    const state = {
+      activeTab: 'ALL',
+      score: 0,
+      streak: 0,
+      answers: {}, // id -> { userAnswer, isCorrect }
+      openExp: {}, // id -> boolean
+      pteChecked: false
+    };
+
+    const TABS = [
+      { id: 'ALL', label: 'All Sections' },
+      { id: 'sec-speaking', label: 'Part I: Speaking' },
+      { id: 'sec-ket-reading', label: 'Part II: KET Reading' },
+      { id: 'sec-toefl-listening', label: 'Part III: TOEFL Listening' },
+      { id: 'sec-pte-reading', label: 'Part IV: PTE Reading' },
+      { id: 'sec-pte-writing', label: 'Part V: PTE Writing' }
+    ];
+
+    function showToast(msg, tone = 'info') {
+      const el = document.getElementById('toastBanner');
+      const cls = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-emerald-700 text-white border-emerald-500',
+        warn: 'bg-amber-400 text-slate-950 border-amber-500'
+      }[tone] || 'bg-slate-900 text-white border-slate-700';
+      el.className = `fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-2xl shadow-xl border text-sm font-semibold ${cls}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function toggleSound() {
+      const next = !SoundFX.isEnabled();
+      SoundFX.setEnabled(next);
+      document.getElementById('soundIcon').textContent = next ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = next ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+      if (next) SoundFX.click();
+    }
+
+    function setTab(id) {
+      SoundFX.click();
+      state.activeTab = id;
+      renderTabs();
+      document.querySelectorAll('.section-block').forEach((sec) => {
+        if (id === 'ALL' || sec.id === id) sec.classList.remove('hidden');
+        else sec.classList.add('hidden');
+      });
+    }
+
+    function updateHUD() {
+      const total = MCQ_ITEMS.length + PTE_BLANKS.length; // 15 MCQ + 6 PTE = 21
+      const answeredIds = Object.keys(state.answers);
+      const answeredCount = answeredIds.length;
+      const correctCount = answeredIds.filter((k) => state.answers[k].isCorrect).length;
+      const acc = answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const pct = total ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById('hudScore').textContent = state.score;
+      document.getElementById('hudStreak').textContent = `${state.streak} 🔥`;
+      document.getElementById('hudAnswered').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('hudAccuracy').textContent = `${acc}%`;
+      document.getElementById('hudProgressPct').textContent = `${pct}%`;
+      document.getElementById('hudProgressBar').style.width = `${pct}%`;
+    }
+
+    function resetAll() {
+      SoundFX.click();
+      stopTrack();
+      state.score = 0;
+      state.streak = 0;
+      state.answers = {};
+      state.openExp = {};
+      state.pteChecked = false;
+      updateHUD();
+      renderAllMCQs();
+      renderPTE();
+      document.getElementById('emailTextarea').value = '';
+      updateWordCount('');
+      showToast('Đã đặt lại tiến độ bài học.', 'info');
+    }
+
+    // =========================================================================
+    // 4. WEB SPEECH API AUDIO FOR TRACK 28 & 29
+    // =========================================================================
+    function playTrack(trackNum) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt không hỗ trợ Web Speech API.', 'warn');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const lines = TRACK_SCRIPTS[trackNum] || [];
+      const text = lines.map(([speaker, line]) => `${speaker}: ${line}`).join(' ');
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+      showToast(`Đang phát Track ${trackNum}...`, 'info');
+    }
+
+    function pauseTrack() {
+      if (!('speechSynthesis' in window)) return;
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        showToast('Tiếp tục phát...', 'info');
+      } else if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+        showToast('Đã tạm dừng.', 'info');
+      }
+    }
+
+    function stopTrack() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+    }
+
+    function toggleScript(trackNum) {
+      SoundFX.click();
+      const el = document.getElementById(`script-${trackNum}`);
+      el.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderTabs() {
+      document.getElementById('sectionTabs').innerHTML = TABS.map((t) => {
+        const active = state.activeTab === t.id;
+        return `<button type="button" onclick="setTab('${t.id}')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border transition ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">${t.label}</button>`;
+      }).join('');
+    }
+
+    function renderSpeaking() {
+      document.getElementById('jobCardsGrid').innerHTML = JOBS.map((j) => `
+        <div class="rounded-2xl border bg-gradient-to-br ${j.color} p-4 text-center shadow-sm">
+          <div class="text-4xl mb-2">${j.icon}</div>
+          <div class="font-extrabold text-slate-900 text-sm">${j.label}</div>
+          <div class="text-[11px] text-slate-600 mt-0.5">${j.ipa}</div>
+          <div class="text-xs font-semibold text-teal-800 mt-1">${j.vi}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('speakingQuestionsList').innerHTML = SPEAKING_QS.map((item) => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="font-bold text-slate-900 text-sm sm:text-base"><span class="text-emerald-700 mr-1">${item.num}.</span> ${item.q}</div>
+            <button type="button" onclick="document.getElementById('spk-exp-${item.num}').classList.toggle('hidden'); SoundFX.click();" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold shrink-0">
+              Xem gợi ý &amp; dịch nghĩa
+            </button>
+          </div>
+          <div id="spk-exp-${item.num}" class="hidden mt-3 explanation-drawer bg-white rounded-xl p-3.5 text-sm space-y-2 border border-slate-200">
+            <div><strong class="text-indigo-700">Dịch nghĩa:</strong> ${item.vi}</div>
+            <div><strong class="text-teal-700">Từ vựng / IPA:</strong> ${item.vocab}</div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-emerald-950"><strong>Gợi ý trả lời (Sample):</strong> ${item.sample}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderScripts() {
+      [28, 29].forEach((n) => {
+        document.getElementById(`script-${n}`).innerHTML = TRACK_SCRIPTS[n]
+          .map(([spk, line]) => `<p><strong class="text-indigo-800">${spk}:</strong> ${line}</p>`)
+          .join('');
+      });
+    }
+
+    function submitMCQ(id, key) {
+      const q = MCQ_ITEMS.find((x) => x.id === id);
+      if (!q || state.answers[id]) return;
+      const isCorrect = key === q.answer;
+      state.answers[id] = { userAnswer: key, isCorrect };
+      state.openExp[id] = true;
+      if (isCorrect) {
+        state.streak += 1;
+        state.score += 10 + Math.min(state.streak - 1, 5) * 2;
+        SoundFX.correct(state.streak);
+        showToast(`Chính xác! Đáp án ${q.answer}`, 'success');
+      } else {
+        state.streak = 0;
+        SoundFX.wrong();
+        showToast(`Chưa đúng — Đáp án đúng là ${q.answer}.`, 'warn');
+      }
+      updateHUD();
+      renderAllMCQs();
+    }
+
+    function toggleMCQExp(id) {
+      SoundFX.click();
+      state.openExp[id] = !state.openExp[id];
+      renderAllMCQs();
+    }
+
+    function renderMCQCard(q) {
+      const ans = state.answers[q.id];
+      const showExp = Boolean(state.openExp[q.id]);
+      const optionsHTML = q.options.map((o) => {
+        let cls = 'bg-white border-slate-300 text-slate-800 hover:border-teal-400';
+        if (ans) {
+          if (o.key === q.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+          else if (o.key === ans.userAnswer && !ans.isCorrect) cls = 'bg-rose-50 border-rose-500 text-rose-950 ring-2 ring-rose-200';
+          else cls = 'bg-slate-50 border-slate-200 text-slate-500 opacity-80';
+        }
+        // CRITICAL: Option buttons ONLY show letter + English text (no IPA, no Vietnamese)
+        return `
+          <button
+            type="button"
+            ${ans ? 'disabled' : `onclick="submitMCQ('${q.id}', '${o.key}')"`}
+            class="option-btn text-left p-3 rounded-xl border font-semibold text-sm flex items-center gap-3 ${cls}"
+          >
+            <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${o.key}</span>
+            <span>${o.text}</span>
+          </button>`;
+      }).join('');
+
+      const whyNotHTML = Object.entries(q.whyNot)
+        .filter(([k]) => k !== q.answer)
+        .map(([k, txt]) => `<li class="text-xs sm:text-sm text-slate-700"><strong class="text-rose-700">Loại ${k}:</strong> ${txt}</li>`)
+        .join('');
+
+      const expHTML = showExp ? `
+        <div class="explanation-drawer mt-3 bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-extrabold uppercase text-indigo-800">📘 Dịch câu hỏi, Phiên âm &amp; Giải thích (Đáp án đúng: ${q.answer})</div>
+          <div class="bg-white rounded-lg border border-indigo-100 px-3 py-2 text-sm"><strong class="text-indigo-700">Dịch:</strong> ${q.viPrompt}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.options.map((o) => `
+              <div class="bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs flex justify-between gap-2">
+                <span><strong class="text-teal-700">${o.key}.</strong> ${o.text} <span class="text-slate-500">${o.ipa}</span></span>
+                <span class="font-semibold text-slate-800 text-right">${o.vi}</span>
+              </div>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs sm:text-sm text-emerald-950">
+              <div class="font-extrabold text-emerald-900 mb-1">✓ Vì sao chọn ${q.answer}</div>
+              <p>${q.whyChosen}</p>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+              <div class="font-extrabold text-rose-900 text-xs mb-1">✕ Vì sao không chọn các đáp án khác</div>
+              <ul class="list-disc list-inside space-y-1">${whyNotHTML}</ul>
+            </div>
+          </div>
+        </div>` : '';
+
+      return `
+        <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-slate-900 text-sm sm:text-base"><span class="text-teal-700 mr-1">${q.num}.</span> ${q.prompt}</div>
+            <button type="button" onclick="toggleMCQExp('${q.id}')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0">
+              ${showExp ? '▲ Ẩn giải thích' : '▼ Xem giải thích'}
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">${optionsHTML}</div>
+          ${expHTML}
+        </article>`;
+    }
+
+    function renderAllMCQs() {
+      document.getElementById('ketQuestionsList').innerHTML = MCQ_ITEMS.filter((q) => q.group === 'ket').map(renderMCQCard).join('');
+      document.getElementById('toeflTrack28List').innerHTML = MCQ_ITEMS.filter((q) => q.group === 't28').map(renderMCQCard).join('');
+      document.getElementById('toeflTrack29List').innerHTML = MCQ_ITEMS.filter((q) => q.group === 't29').map(renderMCQCard).join('');
+    }
+
+    function renderPTE() {
+      document.getElementById('pteBlanksList').innerHTML = PTE_BLANKS.map((b) => {
+        const ans = state.answers[b.id];
+        const val = ans ? ans.userAnswer : '';
+        const borderCls = ans ? (ans.isCorrect ? 'border-emerald-500 bg-emerald-50' : 'border-rose-500 bg-rose-50') : 'border-slate-300 bg-white';
+        const feedback = ans ? `
+          <div class="mt-2 explanation-drawer bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs space-y-1">
+            <div><strong class="${ans.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${ans.isCorrect ? '✓ Chính xác!' : '✕ Đáp án chuẩn:'}</strong> <span class="font-bold text-slate-900">${b.display}</span> <span class="text-slate-500">${b.ipa}</span> — ${b.vi}</div>
+            <div class="text-slate-600">${b.exp}</div>
+          </div>` : '';
+        return `
+          <div class="text-sm">
+            <div class="flex flex-wrap items-center gap-2">
+              <strong class="text-emerald-700">${b.num}.</strong>
+              <span class="font-semibold text-slate-800">${b.label}</span>
+              <input
+                id="pte-input-${b.id}"
+                type="text"
+                value="${val.replace(/"/g, '&quot;')}"
+                placeholder="Write answer..."
+                class="flex-1 min-w-[140px] px-3 py-1.5 rounded-lg border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-500 ${borderCls}"
+              />
+              ${b.suffix ? `<span class="text-slate-700">${b.suffix}</span>` : ''}
+            </div>
+            ${feedback}
+          </div>`;
+      }).join('');
+    }
+
+    function normalize(s) {
+      return (s || '').toLowerCase().replace(/[.,;!?]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function checkPTEReading() {
+      let allCorrect = true;
+      PTE_BLANKS.forEach((b) => {
+        const el = document.getElementById(`pte-input-${b.id}`);
+        const raw = el ? el.value.trim() : '';
+        const norm = normalize(raw);
+        const isCorrect = b.accepts.some((a) => normalize(a) === norm);
+        if (!state.answers[b.id]) {
+          if (isCorrect) state.score += 10;
+        }
+        state.answers[b.id] = { userAnswer: raw, isCorrect };
+        if (!isCorrect) allCorrect = false;
+      });
+      if (allCorrect) { SoundFX.correct(3); showToast('Xuất sắc! Bạn trả lời đúng cả 6 chỗ trống.', 'success'); }
+      else { SoundFX.wrong(); showToast('Đã kiểm tra đáp án. Xem giải thích dưới từng mục!', 'warn'); }
+      updateHUD();
+      renderPTE();
+    }
+
+    function updateWordCount(text) {
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const badge = document.getElementById('wordCountBadge');
+      if (words >= 50 && words <= 70) {
+        badge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-400';
+        badge.textContent = `${words} words ✓ (Đạt yêu cầu 50–70 từ)`;
+      } else {
+        badge.className = 'px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-300';
+        badge.textContent = `${words} words (Mục tiêu: 50–70 từ)`;
+      }
+    }
+
+    function toggleSampleEmail() {
+      SoundFX.click();
+      document.getElementById('sampleEmailBox').classList.toggle('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTabs();
+      renderSpeaking();
+      renderScripts();
+      renderAllMCQs();
+      renderPTE();
+      updateHUD();
+    });
+  </script>
+</body>
+</html>
